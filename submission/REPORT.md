@@ -3,7 +3,7 @@
 Nhóm: Vũ Đình Huy (cá nhân, 2A202603985) · Máy: Colab T4 (15 GB) · Adapter: live do tôi tự train trên Colab
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-VuDinhHuy-2A202603985-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: TODO — chưa upload (adapter `adapters/n21-lora` và các file `n21-{f16,Q8_0,Q4_K_M}.gguf` đang nằm trên runtime Colab) · Công cụ AI đã dùng: Claude Code (tổng hợp số liệu từ output notebook và soạn báo cáo)
+Link adapter / GGUF: Google Drive, thư mục `Lab21_artifacts` (adapter `n21-lora/` + `n21-f16.gguf`, `n21-Q8_0.gguf`, `n21-Q4_K_M.gguf`): https://drive.google.com/drive/folders/1TkUmpAm9EGioW8BgeKk-k4cUI8s6aZZ6 · Công cụ AI đã dùng: Claude Code (tổng hợp số liệu từ output notebook và soạn báo cáo)
 
 ## 1 · Mask audit
 Ở mode `decision`, chỉ quyết định cuối của mỗi dòng (`<tool_call>…</tool_call><|im_end|>`) mang loss: 37/1194 token (3.1%). System prompt, câu của user, các lượt assistant trước, khối `<think></think>` rỗng và mọi `<tool_response>` đều bị gán `-100`. Tool result bị loại vì đó là lời của môi trường (SQLite), không phải của model: train lên nó là dạy model tự bịa observation. Prompt lúc inference là prefix của text lúc train (`True`), còn render cả trajectory thì chỉ 1/4 lượt có prefix đúng, nên mỗi quyết định được tách thành một dòng.
