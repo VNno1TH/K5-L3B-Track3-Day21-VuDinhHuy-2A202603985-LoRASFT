@@ -41,4 +41,4 @@ f16 và Q8_0 không mất điểm so với bản HF (Q8_0 nhỏ hơn khoảng 1.
 - Dev tách theo `task_id` nhưng sinh cùng generator với train (cùng template câu, cùng 6 tool), nên 0.97 đo khả năng trong phân phối, không phải tổng quát hoá ra yêu cầu thật. Loss gần 0 gợi ý model đã học thuộc format.
 - Base chỉ được thử zero và few (4 ví dụ), chưa thử `--many`. Baseline mạnh hơn có thể thu hẹp khoảng cách.
 - Mức tăng SQL (regression dương) chưa được giải thích bằng thí nghiệm, mới chỉ là giả thuyết về format.
-- Các con số trên chép nguyên văn từ output notebook Colab (`results/summary.md`, `compare.json`, `export.json`). Nếu thiếu file per-run `results/base-*.json` / `adapted-*.json` (có `task_ids` và `trials`) thì đó là do chúng nằm trên runtime Colab và phải tải về riêng.
+- Mọi số trong báo cáo lấy từ `results/` tải về từ runtime Colab (từng run có `task_ids`, `trials`, nhãn `live`). `results/mask_audit.json` là bản mode `decision` chạy ở CP1 (bản trên Colab đã bị lần chạy `--mode everything` ghi đè).
