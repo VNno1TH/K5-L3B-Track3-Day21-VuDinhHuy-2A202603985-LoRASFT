@@ -10,6 +10,6 @@ Tên nhóm: Cá nhân (Vũ Đình Huy) · Lớp: L3B · Repo: K5-L3B-Track3-Day2
 
 ## VuDinhHuy-2A202603985
 
-- Checkpoint đã làm: CP1, CP2, CP3, CP4 (đang thực hiện)
+- Checkpoint đã làm: CP1, CP2, CP3, CP4
 - Đã làm gì: Thực hiện bài lab theo đường LogiX (mask audit, chuẩn bị/chạy adapter, đánh giá so sánh base vs adapted, export GGUF và viết báo cáo).
 - Đóng góp: 100%
